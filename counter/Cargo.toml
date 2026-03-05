@@ -1,0 +1,13 @@
+[package]
+name = "counter-guest"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+polkavm-derive = "0.31.0"
+epoca-protocol = { git = "https://github.com/replghost/epoca.git", package = "epoca-protocol", default-features = false }
+epoca-guest-ui = { git = "https://github.com/replghost/epoca.git", package = "epoca-guest-ui" }
+
+[profile.release]
+opt-level = "s"
+lto = true
