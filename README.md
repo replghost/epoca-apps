@@ -11,6 +11,8 @@ These are sandboxed PolkaVM programs that run inside Epoca browser tabs.
 | `counter` | ViewTree counter demo | ViewTree (declarative UI) |
 | `framebuffer-test` | Bouncing rectangle framebuffer test | Framebuffer (pixel buffer) |
 | `moonpool` | Moonpool game | Framebuffer (pixel buffer) |
+| `quake` | GPL Quake engine for PVM; game data supplied through content slots | Framebuffer v1 |
+| `librequake` | LibreQuake 0.09-beta Lite PAK content for the Quake engine | Content |
 
 ## Building
 
@@ -26,11 +28,11 @@ polkatool link target/riscv32-polkavm-fixed/release/counter-guest -o counter.pol
 
 ## Packaging as .prod
 
-Bundle the compiled `.polkavm` binary with a `manifest.toml` into a ZIP:
+Bundle the compiled `.polkavm` binary with a `manifest.json` into a ZIP:
 
 ```bash
 cp counter.polkavm bundle/app.polkavm
-cd bundle && zip -r ../counter.prod manifest.toml app.polkavm assets/
+cd bundle && zip -r ../counter.prod manifest.json app.polkavm assets/
 ```
 
 Open in Epoca via File > Open or drag-and-drop.
@@ -38,5 +40,8 @@ Open in Epoca via File > Open or drag-and-drop.
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+Quake and LibreQuake retain their upstream licenses; their product directories
+include the corresponding license and provenance files.
 
 These apps are SDK examples. Use them as starting points for your own Epoca guest programs.

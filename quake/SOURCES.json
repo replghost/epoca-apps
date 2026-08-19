@@ -1,0 +1,17 @@
+{
+  "binary": {
+    "path": "app.polkavm",
+    "sha256": "f42fdd46484a35e3f6bdb3f81fa6732d5ac6b146e048ba575cae087469355123"
+  },
+  "upstream": {
+    "repository": "https://github.com/paritytech/polkaports",
+    "commit": "5d7b30ee88ced16491110c79118423ab3913efb0",
+    "sourcePath": "apps/quake",
+    "license": "GPL-2.0-or-later"
+  },
+  "build": {
+    "clang": "22.1.8",
+    "polkatool": "0.36.0",
+    "sourcePatch": "BUILD.patch"
+  }
+}

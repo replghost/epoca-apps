@@ -1,0 +1,60 @@
+{
+  "$schema": "epoca:experimental-product/v1",
+  "$v": 1,
+  "kind": "framebuffer",
+  "appVersion": [0, 1, 0],
+  "runtime": {
+    "kind": "polkavm",
+    "entrypoint": "app.polkavm"
+  },
+  "modalities": {
+    "framebuffer": {
+      "abiVersion": 1,
+      "controls": [
+        "WASD Move",
+        "Mouse Look",
+        "Mouse 1 Fire",
+        "Space Jump",
+        "Escape Menu"
+      ]
+    },
+    "generalInput": {
+      "handlers": [
+        {
+          "kind": "content",
+          "types": ["application/x-quake-pak"],
+          "traits": ["game", "quake-pak"],
+          "actions": ["open"]
+        }
+      ]
+    }
+  },
+  "contentSlots": [
+    {
+      "id": "pak0",
+      "required": true,
+      "accepts": ["application/x-quake-pak"],
+      "traits": ["game", "quake-pak"],
+      "delivery": "read-only-mount",
+      "mount": "pak0.pak",
+      "default": {
+        "product": "librequake.dot",
+        "item": "pak0",
+        "version": [0, 9, 0]
+      }
+    },
+    {
+      "id": "pak1",
+      "required": true,
+      "accepts": ["application/x-quake-pak"],
+      "traits": ["game", "quake-pak"],
+      "delivery": "read-only-mount",
+      "mount": "pak1.pak",
+      "default": {
+        "product": "librequake.dot",
+        "item": "pak1",
+        "version": [0, 9, 0]
+      }
+    }
+  ]
+}

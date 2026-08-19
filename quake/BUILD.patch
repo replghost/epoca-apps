@@ -1,0 +1,13 @@
+diff --git a/libs/musl/src/polkavm/polkavm.c b/libs/musl/src/polkavm/polkavm.c
+index 281b845..8b1f604 100644
+--- a/libs/musl/src/polkavm/polkavm.c
++++ b/libs/musl/src/polkavm/polkavm.c
+@@ -16,7 +16,7 @@ static struct pthread tls = {
+     .self = &tls,
+     .prev = &tls,
+     .next = &tls,
+-    .dtv = &dtv,
++    .dtv = dtv,
+ };
+ 
+ uintptr_t __get_tp() {
